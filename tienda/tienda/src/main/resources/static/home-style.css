@@ -1,0 +1,90 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+h1 {
+    color: #0047AB;
+    font-size: 2.5rem;
+    text-transform: lowercase;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.user-welcome {
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 1rem;
+}
+
+.menu-grid {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 71, 171, 0.1);
+    border-top: 10px solid #0047AB;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.menu-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 15px;
+    background: #ffffff;
+    border: 1px solid #e1e8f0;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #0047AB;
+    transition: all 0.25s ease-in-out;
+}
+
+.menu-card:hover {
+    background: #0047AB;
+    color: white;
+    transform: scale(1.03);
+    box-shadow: 0 8px 15px rgba(0, 71, 171, 0.15);
+    border-color: #0047AB;
+}
+
+.menu-card span {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: lowercase;
+}
+
+.logout-container {
+    grid-column: 1 / -1;
+    margin-top: 15px;
+}
+
+.btn-logout {
+    width: 100%;
+    padding: 18px;
+    background: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: lowercase;
+    transition: background 0.3s;
+}
+
+.btn-logout:hover {
+    background: #a93226;
+}

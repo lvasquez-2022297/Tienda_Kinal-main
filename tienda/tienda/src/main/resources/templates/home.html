@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/home-style.css}">
+    <title>Inicio - POS System</title>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>bienvenido al sistema</h1>
+        <p class="user-welcome">hola, <span th:text="${#authentication.name}">usuario</span></p>
+    </header>
+
+    <div class="menu-grid">
+
+        <a th:href="@{/productos}" class="menu-card">
+            <span>productos</span>
+        </a>
+
+        <a th:href="@{/usuarios}" class="menu-card">
+            <span>usuarios</span>
+        </a>
+
+        <a th:href="@{/clientes}" class="menu-card">
+            <span>clientes</span>
+        </a>
+
+        <a th:href="@{/ventas}" class="menu-card">
+            <span>nueva venta</span>
+        </a>
+
+        <a th:href="@{/detalles}" class="menu-card">
+            <span>detalle ventas</span>
+        </a>
+
+        <div class="logout-container">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn-logout">cerrar sesión</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

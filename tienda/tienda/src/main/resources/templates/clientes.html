@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Clientes</title>
+    <link rel="stylesheet" th:href="@{/cliente-style.css}">
+</head>
+<body>
+<div class="crud-container">
+
+    <section class="form-section">
+        <h2 th:text="${cliente.dpiCliente == null ? 'registrar cliente' : 'editar cliente'}"></h2>
+
+        <form th:action="${cliente.dpiCliente == null ? '/clientes' : '/clientes/' + cliente.dpiCliente}"
+              th:object="${cliente}"
+              method="post"
+              th:method="${cliente.dpiCliente == null ? 'post' : 'put'}">
+
+            <input type="text" th:field="*{dpiCliente}" placeholder="DPI cliente"
+                   th:readonly="${cliente.dpiCliente != null}" required>
+
+            <input type="text" th:field="*{nombreCliente}" placeholder="nombre" required>
+            <input type="text" th:field="*{apellidoCliente}" placeholder="apellido" required>
+            <input type="text" th:field="*{telefono}" placeholder="teléfono">
+            <input type="email" th:field="*{correo}" placeholder="correo electrónico">
+
+            <div style="margin-top: 10px;">
+                <button type="submit" class="btn-save"
+                        th:text="${cliente.dpiCliente == null ? 'registrar' : 'actualizar'}"></button>
+
+                <a th:href="@{/clientes}" th:if="${cliente.dpiCliente != null}"
+                   style="color: #c0392b; margin-left: 15px; text-decoration: none; font-weight: bold;">cancelar</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="table-section">
+        <h2>clientes activos</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>dpi</th>
+                <th>nombre completo</th>
+                <th>teléfono</th>
+                <th>correo</th>
+                <th>acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${clientes}">
+                <td th:text="${c.dpiCliente}"></td>
+                <td th:text="${c.nombreCliente + ' ' + c.apellidoCliente}"></td>
+                <td th:text="${c.telefono}"></td>
+                <td th:text="${c.correo}"></td>
+                <td>
+                    <div style="display: flex; gap: 8px; justify-content: center;">
+                        <a th:href="@{/clientes/editar/{id}(id=${c.dpiCliente})}"
+                           class="btn-edit" style="text-decoration: none;">modificar</a>
+
+                        <form th:action="@{/clientes/{id}(id=${c.dpiCliente})}"
+                              method="post" th:method="delete"
+                              onsubmit="return confirm('¿eliminar cliente?')">
+                            <button type="submit" class="btn-delete">eliminar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

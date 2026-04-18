@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Usuarios</title>
+    <link rel="stylesheet" th:href="@{/usuario-style.css}">
+</head>
+<body>
+<div class="crud-container">
+
+    <section class="form-section">
+        <h2 th:text="${usuario.codigoUsuario == null ? 'Crear Usuario' : 'Editar Usuario'}"></h2>
+
+        <form th:action="${usuario.codigoUsuario == null ? '/usuarios' : '/usuarios/' + usuario.codigoUsuario}"
+              th:object="${usuario}"
+              method="post"
+              th:method="${usuario.codigoUsuario == null ? 'post' : 'put'}">
+
+            <input type="hidden" th:field="*{codigoUsuario}">
+
+            <input type="text" th:field="*{username}" placeholder="username" required>
+            <input type="email" th:field="*{email}" placeholder="correo electrónico" required>
+
+            <input type="password" th:field="*{password}" placeholder="contraseña"
+                   th:if="${usuario.codigoUsuario == null}" required>
+
+            <select th:field="*{rol}">
+                <option value="ADMIN">Administrador</option>
+                <option value="VENDEDOR">Vendedor</option>
+            </select>
+
+            <div style="margin-top: 10px;">
+                <button type="submit" class="btn-save"
+                        th:text="${usuario.codigoUsuario == null ? 'Registrar' : 'Actualizar'}"></button>
+
+                <a th:href="@{/usuarios}" th:if="${usuario.codigoUsuario != null}"
+                   style="color: #c0392b; margin-left: 15px; text-decoration: none; font-weight: bold;">cancelar</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="table-section">
+        <h2>usuarios activos</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>id</th>
+                <th>usuario</th>
+                <th>email</th>
+                <th>rol</th>
+                <th>acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${usuarios}" th:if="${u.estado}">
+                <td th:text="${u.codigoUsuario}"></td>
+                <td th:text="${u.username}"></td>
+                <td th:text="${u.email}"></td>
+                <td th:text="${u.rol}"></td>
+                <td>
+                    <div style="display: flex; gap: 8px; justify-content: center;">
+                        <a th:href="@{/usuarios/editar/{id}(id=${u.codigoUsuario})}"
+                           class="btn-edit" style="text-decoration: none;">modificar</a>
+
+                        <form th:action="@{/usuarios/{id}(id=${u.codigoUsuario})}"
+                              method="post" th:method="delete"
+                              onsubmit="return confirm('¿suspender usuario?')">
+                            <button type="submit" class="btn-delete">suspender</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

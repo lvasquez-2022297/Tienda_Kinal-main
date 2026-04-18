@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/register-style.css}">
+    <title>Registro - POS System</title>
+</head>
+<body>
+<div class="auth-card">
+    <h2>crear cuenta</h2>
+    <p class="subtitle">completa los datos para el sistema</p>
+
+    <form th:action="@{/register}" th:object="${usuario}" method="post">
+        <div class="input-group">
+            <label>nombre completo</label>
+            <input type="text" th:field="*{nombreUsuario}" required>
+        </div>
+        <div class="input-group">
+            <label>correo electrónico</label>
+            <input type="email" th:field="*{email}" required>
+        </div>
+        <div class="input-group">
+            <label>contraseña</label>
+            <input type="password" th:field="*{password}" required>
+        </div>
+        <div class="input-group">
+            <label>rol de usuario</label>
+            <select th:field="*{rol}">
+                <option value="ROLE_VENDEDOR">vendedor</option>
+                <option value="ROLE_ADMIN">administrador</option>
+            </select>
+        </div>
+        <button type="submit" class="btn-auth">registrarse</button>
+    </form>
+
+    <div class="auth-footer">
+        <p>¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+    </div>
+</div>
+</body>
+</html>

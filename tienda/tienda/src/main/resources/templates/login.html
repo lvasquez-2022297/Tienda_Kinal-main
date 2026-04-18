@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/login-style.css}">
+    <title>Login - POS System</title>
+</head>
+<body>
+<div class="auth-card">
+    <h2>bienvenido</h2>
+    <p class="subtitle">ingresa tus credenciales para continuar</p>
+
+    <div th:if="${param.success}" style="color: #2ecc71; margin-bottom: 15px; font-size: 14px; text-align: center;">
+        ¡Cuenta creada! Ya puedes iniciar sesión.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <div class="input-group">
+            <label>usuario o email</label>
+            <input type="text" name="email" required>
+        </div>
+        <div class="input-group">
+            <label>contraseña</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit" class="btn-auth">iniciar sesión</button>
+    </form>
+
+    <div class="auth-footer">
+        <p>¿No tienes cuenta? <a th:href="@{/register}">Regístrate aquí</a></p>
+    </div>
+</div>
+</body>
+</html>

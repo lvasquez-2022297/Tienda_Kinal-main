@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Detalle Ventas</title>
+    <link rel="stylesheet" th:href="@{/detalle_ventas-style.css}">
+</head>
+<body>
+<div class="crud-container">
+
+    <section class="form-section">
+        <h2 th:text="${detalle.codigoDetalleVenta == null ? 'nuevo detalle' : 'editar detalle'}"></h2>
+
+        <form th:action="${detalle.codigoDetalleVenta == null ? '/detalles' : '/detalles/' + detalle.codigoDetalleVenta}"
+              th:object="${detalle}"
+              method="post"
+              th:method="${detalle.codigoDetalleVenta == null ? 'post' : 'put'}">
+
+            <input type="hidden" th:field="*{codigoDetalleVenta}">
+
+            <select th:field="*{ventasCodigoVenta}" required>
+                <option value="" disabled selected>seleccione venta</option>
+                <option th:each="v : ${ventas}" th:value="${v.codigoVenta}" th:text="'Venta #' + ${v.codigoVenta}"></option>
+            </select>
+
+            <select th:field="*{productosCodigoProducto}" required>
+                <option value="" disabled selected>seleccione producto</option>
+                <option th:each="p : ${productos}" th:value="${p.codigoProducto}" th:text="${p.nombreProducto}"></option>
+            </select>
+
+            <input type="number" th:field="*{cantidad}" placeholder="cantidad" min="1" required>
+            <input type="number" step="0.01" th:field="*{precioUnitario}" placeholder="precio unitario" required>
+
+            <div style="margin-top: 10px;">
+                <button type="submit" class="btn-save" th:text="${detalle.codigoDetalleVenta == null ? 'registrar' : 'actualizar'}"></button>
+                <a th:href="@{/detalles}" th:if="${detalle.codigoDetalleVenta != null}"
+                   style="color: #c0392b; margin-left: 15px; text-decoration: none; font-weight: bold;">cancelar</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="table-section">
+        <h2>historial de detalles</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>id</th>
+                <th>venta</th>
+                <th>producto</th>
+                <th>cant.</th>
+                <th>precio</th>
+                <th>subtotal</th>
+                <th>acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="d : ${detalles}">
+                <td th:text="${d.codigoDetalleVenta}"></td>
+                <td th:text="'#' + ${d.venta.codigoVenta}"></td>
+                <td th:text="${d.producto.nombreProducto}"></td>
+                <td th:text="${d.cantidad}"></td>
+                <td th:text="'Q' + ${d.precioUnitario}"></td>
+                <td th:text="'Q' + ${d.subtotal}"></td>
+                <td>
+                    <div style="display: flex; gap: 8px; justify-content: center;">
+                        <a th:href="@{/detalles/editar/{id}(id=${d.codigoDetalleVenta})}" class="btn-edit" style="text-decoration: none;">modificar</a>
+
+                        <form th:action="@{/detalles/{id}(id=${d.codigoDetalleVenta})}" method="post" th:method="delete" onsubmit="return confirm('¿eliminar detalle?')">
+                            <button type="submit" class="btn-delete">eliminar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>
