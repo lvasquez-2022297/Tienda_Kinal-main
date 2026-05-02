@@ -16,12 +16,14 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/register", "/*.css", "/js/**", "/img/**").permitAll()
+                        .requestMatchers("/home", "/clientes/**", "/ventas/**", "/detalleVenta/**").hasAnyRole("ADMIN","VENDEDOR")
+                        .requestMatchers("/usuarios/**", "/productos/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .formLogin(login -> login
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
-                        .usernameParameter("email") // Importante: name="email" en HTML
+                        .usernameParameter("email")
                         .passwordParameter("password")
                         .defaultSuccessUrl("/home", true)
                         .permitAll()

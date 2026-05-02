@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>CRUD Clientes</title>
-    <link rel="stylesheet" th:href="@{/cliente-style.css}">
+    <link rel="stylesheet" th:href="@{/clientes-style.css}">
 </head>
 <body>
 <div class="crud-container">
@@ -21,8 +21,7 @@
 
             <input type="text" th:field="*{nombreCliente}" placeholder="nombre" required>
             <input type="text" th:field="*{apellidoCliente}" placeholder="apellido" required>
-            <input type="text" th:field="*{telefono}" placeholder="teléfono">
-            <input type="email" th:field="*{correo}" placeholder="correo electrónico">
+            <input type="email" th:field="*{direccion}" placeholder="direccion">
 
             <div style="margin-top: 10px;">
                 <button type="submit" class="btn-save"
@@ -42,7 +41,7 @@
                 <th>dpi</th>
                 <th>nombre completo</th>
                 <th>teléfono</th>
-                <th>correo</th>
+                <th>direccion</th>
                 <th>acciones</th>
             </tr>
             </thead>
@@ -51,14 +50,15 @@
                 <td th:text="${c.dpiCliente}"></td>
                 <td th:text="${c.nombreCliente + ' ' + c.apellidoCliente}"></td>
                 <td th:text="${c.telefono}"></td>
-                <td th:text="${c.correo}"></td>
+                <td th:text="${c.direccion}"></td>
                 <td>
                     <div style="display: flex; gap: 8px; justify-content: center;">
                         <a th:href="@{/clientes/editar/{id}(id=${c.dpiCliente})}"
                            class="btn-edit" style="text-decoration: none;">modificar</a>
 
                         <form th:action="@{/clientes/{id}(id=${c.dpiCliente})}"
-                              method="post" th:method="delete"
+                              method="post"
+                              th:method="delete"
                               onsubmit="return confirm('¿eliminar cliente?')">
                             <button type="submit" class="btn-delete">eliminar</button>
                         </form>

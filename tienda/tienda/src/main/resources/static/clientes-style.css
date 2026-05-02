@@ -1,7 +1,7 @@
 /* Configuración General */
 body {
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background-color: #f0f4f8; /* Un gris azulado muy tenue de fondo */
+    background-color: #f0f4f8;
     margin: 0;
     padding: 40px 20px;
     display: flex;
@@ -9,13 +9,14 @@ body {
     color: #333;
 }
 
-.container {
+/* 1. Cambio de .container a .crud-container para que coincida con tu HTML */
+.crud-container {
     width: 100%;
     max-width: 1100px;
 }
 
 h2 {
-    color: #0047AB; /* Azul Cobalto */
+    color: #0047AB;
     text-transform: lowercase;
     margin-bottom: 25px;
     font-weight: 600;
@@ -24,13 +25,13 @@ h2 {
     padding-bottom: 5px;
 }
 
-/* Cajas de Formulario y Secciones */
-.form-box, .form-section {
+/* 2. Estilos para las secciones del CRUD */
+.form-section {
     background: white;
     padding: 30px;
     border-radius: 15px;
     margin-bottom: 40px;
-    box-shadow: 0 10px 25px rgba(0, 71, 171, 0.1); /* Sombra sutil color cobalto */
+    box-shadow: 0 10px 25px rgba(0, 71, 171, 0.1);
     border-top: 8px solid #0047AB;
 }
 
@@ -45,37 +46,14 @@ input, select {
     transition: all 0.3s ease;
 }
 
-input:focus, select:focus {
-    outline: none;
-    border-color: #0047AB;
-    box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.2);
-}
-
-button, .btn-save {
-    padding: 12px 35px;
-    background: #0047AB;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 15px;
-    transition: transform 0.2s, background 0.3s;
-    margin-top: 15px;
-}
-
-button:hover, .btn-save:hover {
-    background: #003380; /* Cobalto más oscuro al pasar el mouse */
-    transform: translateY(-2px);
-}
-
-.table-box, .table-section {
+.table-section {
     background: white;
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
 }
 
+/* Estilos de tabla */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -86,8 +64,6 @@ th {
     color: white;
     padding: 18px;
     text-transform: lowercase;
-    font-weight: 500;
-    letter-spacing: 0.5px;
 }
 
 td {
@@ -96,26 +72,27 @@ td {
     text-align: center;
 }
 
-tr:hover {
-    background-color: #f8faff;
+/* Botones */
+.btn-save {
+    padding: 12px 35px;
+    background: #0047AB;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-.btn-edit, a[href*="editar"] {
+.btn-edit {
     color: #0047AB;
     text-decoration: none;
     font-weight: bold;
-    margin-right: 15px;
 }
 
-.btn-delete, button[type="submit"]:not(.btn-save) {
-    color: #d32f2f; /* Rojo para acciones destructivas */
+.btn-delete {
+    color: #d32f2f;
     background: none;
     border: none;
     cursor: pointer;
     font-weight: bold;
-    padding: 0;
-}
-
-.btn-delete:hover {
-    text-decoration: underline;
 }
